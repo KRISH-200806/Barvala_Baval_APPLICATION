@@ -1,15 +1,15 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/app_version_repository.dart';
-import 'package:sabhaya_parivar/app/data/models/app_version/android_version.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/delete_account_moel.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/forget_pasword_model.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/logout_model.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/onesignal_id_response.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/otp_verification_forget_password_modle.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/reset_password_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/apis/repository/app_version_repository.dart';
+import 'package:baravala_baval/app/data/models/app_version/android_version.dart';
+import 'package:baravala_baval/app/data/models/authModel/delete_account_moel.dart';
+import 'package:baravala_baval/app/data/models/authModel/forget_pasword_model.dart';
+import 'package:baravala_baval/app/data/models/authModel/logout_model.dart';
+import 'package:baravala_baval/app/data/models/authModel/onesignal_id_response.dart';
+import 'package:baravala_baval/app/data/models/authModel/otp_verification_forget_password_modle.dart';
+import 'package:baravala_baval/app/data/models/authModel/reset_password_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class AuthRepository {
   final ApiClient apiClient;

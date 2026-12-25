@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/themes/button_theme.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/themes/button_theme.dart';
 
 void main() {
   group('BARWALA BAVAL brand color palette', () {

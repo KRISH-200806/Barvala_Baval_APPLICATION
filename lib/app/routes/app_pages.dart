@@ -1,30 +1,30 @@
-import 'package:sabhaya_parivar/app/routes/app_routes.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/forgot_password_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/reset_password_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/sign_up_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/sign_in_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/varification_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/business_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/navigation_menu.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/past_events_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/sabhaya_parivar_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/profile/member_details_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/profile/update_profile_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/profile/view_profile_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/my_business/add_business_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/setting/select_language_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/setting/delete_account_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/admin/announcements_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/admin/add_announcement_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/admin/business_pending_approval_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/admin/pending_approval_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/setting/privacy_policy_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/setting/terms_and_conditions_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/splash/splash_page.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/business_details_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/upload_results_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/villages_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/my_business/my_business_screen.dart';
+import 'package:baravala_baval/app/routes/app_routes.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/forgot_password_screen.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/reset_password_screen.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/sign_up_screen.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/sign_in_screen.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/varification_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/business_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/navigation_menu.dart';
+import 'package:baravala_baval/app/ui/pages/home/past_events_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/baravala_baval_screen.dart';
+import 'package:baravala_baval/app/ui/pages/profile/member_details_screen.dart';
+import 'package:baravala_baval/app/ui/pages/profile/update_profile_screen.dart';
+import 'package:baravala_baval/app/ui/pages/profile/view_profile_screen.dart';
+import 'package:baravala_baval/app/ui/pages/my_business/add_business_screen.dart';
+import 'package:baravala_baval/app/ui/pages/setting/select_language_screen.dart';
+import 'package:baravala_baval/app/ui/pages/setting/delete_account_screen.dart';
+import 'package:baravala_baval/app/ui/pages/admin/announcements_screen.dart';
+import 'package:baravala_baval/app/ui/pages/admin/add_announcement_screen.dart';
+import 'package:baravala_baval/app/ui/pages/admin/business_pending_approval_screen.dart';
+import 'package:baravala_baval/app/ui/pages/admin/pending_approval_screen.dart';
+import 'package:baravala_baval/app/ui/pages/setting/privacy_policy_screen.dart';
+import 'package:baravala_baval/app/ui/pages/setting/terms_and_conditions_screen.dart';
+import 'package:baravala_baval/app/ui/pages/splash/splash_page.dart';
+import 'package:baravala_baval/app/ui/pages/home/business_details_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/upload_results_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/villages_screen.dart';
+import 'package:baravala_baval/app/ui/pages/my_business/my_business_screen.dart';
 import 'package:get/get.dart';
 
 class AppPages {
@@ -60,10 +60,10 @@ class AppPages {
     GetPage(name: AppRoutes.pastEventsScreen, page: PastEventsScreen.new),
     // View Profile Screen
     GetPage(name: AppRoutes.viewProfileScreen, page: ViewProfileScreen.new),
-    // Sabhaya Parivar Screen
+    // Baravala Baval Screen
     GetPage(
-      name: AppRoutes.sabhayaParivarScreen,
-      page: SabhayaParivarScreen.new,
+      name: AppRoutes.baravalaBavalScreen,
+      page: BaravalaBavalScreen.new,
     ),
     // Add Business Screen
     GetPage(name: AppRoutes.addBusinessScreen, page: AddBusinessScreen.new),

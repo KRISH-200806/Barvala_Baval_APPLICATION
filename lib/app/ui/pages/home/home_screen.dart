@@ -1,12 +1,12 @@
 // ignore_for_file: deprecated_member_use
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_business_card.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_heading_see_more.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/onesignal_service.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_business_card.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_heading_see_more.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/onesignal_service.dart';
 
 class HomeScreen extends GetItHook<HomeController> {
   HomeScreen({super.key});
@@ -194,7 +194,7 @@ class HomeScreen extends GetItHook<HomeController> {
                   ),
                 ),
                 Text(
-                  'Sabhaya Parivar Surat',
+                  'Baravala Baval',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -244,7 +244,7 @@ class HomeScreen extends GetItHook<HomeController> {
                     );
                   } else if (key == 'Members') {
                     await NavigationService.to.toNamed(
-                      AppRoutes.sabhayaParivarScreen,
+                      AppRoutes.baravalaBavalScreen,
                     );
                   } else if (key == 'Business') {
                     await NavigationService.to.toNamed(

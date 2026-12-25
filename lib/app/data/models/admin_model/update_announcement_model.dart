@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/data/models/admin_model/get_announcements_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/get_announcements_model.dart';
 
 class UpdateAnnouncementResponse {
   final bool status;

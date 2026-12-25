@@ -1,5 +1,5 @@
-import 'package:sabhaya_parivar/app/utils/helpers/injectable_properties/injectable_properties.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable_properties/injectable_properties.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:dio_cache_interceptor_hive_store/dio_cache_interceptor_hive_store.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;

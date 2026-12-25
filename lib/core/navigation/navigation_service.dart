@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/routes/app_routes.dart';
+import 'package:baravala_baval/app/routes/app_routes.dart';
 
 /// Centralized Navigation Service abstraction wrapping GetX routing.
 /// Prevents direct coupling between controllers/services and GetX navigation,

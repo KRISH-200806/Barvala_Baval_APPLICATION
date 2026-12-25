@@ -82,8 +82,8 @@
     "lbl_login": "લોગિન",
     "lbl_email": "ઇમેઇલ",
     "lbl_login_to_your_account": "તમારા ખાતામાં લોગિન કરો",
-    "lbl_kathiriya_parivar_surat": "સભાયા પરિવાર સુરત",
-    "lbl_sabhaya_parivar_surat": "સભાયા પરિવાર સુરત",
+    "lbl_kathiriya_parivar_surat": "બરવાળા બાવળ",
+    "lbl_sabhaya_parivar_surat": "બરવાળા બાવળ",
     "lbl_email_or_mobile": "ઇમેઇલ અથવા મોબાઈલ",
     "lbl_password": "પાસવર્ડ",
     "lbl_successful": "સફળ",
@@ -122,8 +122,8 @@
     "lbl_welcome": "સ્વાગત છે!",
     "lbl_profile_completed": "પ્રોફાઈલ પૂર્ણ થઈ",
     "lbl_view_profile": "પ્રોફાઈલ જુઓ",
-    "lbl_kathiriya_parivar": "સભાયા પરિવાર",
-    "lbl_sabhaya_parivar": "સભાયા પરિવાર",
+    "lbl_kathiriya_parivar": "બરવાળા બાવળ",
+    "lbl_sabhaya_parivar": "બરવાળા બાવળ",
     "lbl_welfare": "કેલાઉ",
     "lbl_volunteers": "સ્વયંસેવકો",
     "lbl_businesses": "વ્યાવસાયિક",
@@ -374,6 +374,10 @@
     "lbl_village_title": "ગામ",
     "lbl_select_district": "જિલ્લો પસંદ કરો",
     "lbl_select_taluka": "તાલુકો પસંદ કરો",
-    "lbl_select_village": "ગામ પસંદ કરો"
+    "lbl_select_village": "ગામ પસંદ કરો",
+    "lbl_terms_and_conditions": "નિયમો અને શરતો",
+    "lbl_open_in_browser": "બ્રાઉઝરમાં ખોલો",
+    "lbl_page_unavailable": "આ પેજની લિંક હાલમાં ઉપલબ્ધ નથી.",
+    "lbl_open_external_hint": "સંપૂર્ણ માહિતી જોવા માટે આ પેજ તમારા બ્રાઉઝરમાં ખોલો."
 }
 

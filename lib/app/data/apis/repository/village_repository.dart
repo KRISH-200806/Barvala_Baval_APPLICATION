@@ -1,7 +1,7 @@
 import 'dart:developer';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/register_village_model.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/villageData/register_village_model.dart';
 
 class VillageRepository {
   final ApiClient apiClient;

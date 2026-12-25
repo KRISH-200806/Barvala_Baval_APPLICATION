@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/data/models/businessModel/all_business_get_model.dart';
+import 'package:baravala_baval/app/data/models/businessModel/all_business_get_model.dart';
 
 class PendingBusinessListResponse {
   final bool status;

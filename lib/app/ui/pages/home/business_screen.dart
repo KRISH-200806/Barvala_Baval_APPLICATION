@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_business_card.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_filter_dropdown.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
-import 'package:sabhaya_parivar/app/utils/themes/button_theme.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_business_card.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_filter_dropdown.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/utils/themes/button_theme.dart';
 
 class BusinessScreen extends GetItHook<HomeController> {
   BusinessScreen({super.key});

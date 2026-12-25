@@ -4,9 +4,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/logger.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/onesignal_service.dart';
-import 'package:sabhaya_parivar/firebase_options.dart';
+import 'package:baravala_baval/app/utils/helpers/logger.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/onesignal_service.dart';
+import 'package:baravala_baval/firebase_options.dart';
 
 /// Firebase background message handler - must be a top-level function
 @pragma('vm:entry-point')

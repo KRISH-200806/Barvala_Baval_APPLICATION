@@ -3,17 +3,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/app_version_repository.dart';
-import 'package:sabhaya_parivar/app/data/models/app_version/app_version_model.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/app_update_dialog.dart';
+import 'package:baravala_baval/app/data/apis/repository/app_version_repository.dart';
+import 'package:baravala_baval/app/data/models/app_version/app_version_model.dart';
+import 'package:baravala_baval/app/ui/widgets/app_update_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppVersionService {
   AppVersionService._();
 
-  static const String defaultAndroidPackageName = 'com.sabhayaparivar.app';
+  static const String defaultAndroidPackageName = 'com.baravalabaval.app';
   static const String defaultIosAppStoreUrl =
-      'https://apps.apple.com/app/sabhaya-parivar/id6796228814';
+      'https://apps.apple.com/app/baravala-baval/id6796228814';
 
   static bool _hasDismissedFlexibleUpdateThisSession = false;
   static bool _isDialogOpen = false;

@@ -269,3 +269,30 @@ For load, run a 1,500-user test with **k6** or **Locust**. Replay the cold-start
 - [ ] B10: Thumbnails and a CDN for media.
 - [ ] B11: gzip or brotli for JSON.
 - [ ] Fill in "Measured p95" in Section 3, and share the 1,500-user load test results.
+
+## 9. Member Business Filter Contract (`GET members/`)
+
+The Members screen filter now sends business category filters on `GET members/`:
+
+- Query params sent by the Flutter client:
+  - `business`: selected `sub_category` ID if chosen, otherwise `category` ID (same convention as `GET business/?business=`).
+  - `category`: selected main category ID (optional).
+  - `sub_category`: selected sub-category ID (optional).
+- Backend DRF filter example:
+
+```python
+category_id = request.query_params.get("category")
+sub_category_id = request.query_params.get("sub_category")
+business_id = request.query_params.get("business")
+
+if sub_category_id:
+    queryset = queryset.filter(businesses__sub_category_id=sub_category_id).distinct()
+elif category_id:
+    queryset = queryset.filter(businesses__category_id=category_id).distinct()
+elif business_id:
+    queryset = queryset.filter(
+        Q(businesses__sub_category_id=business_id) | Q(businesses__category_id=business_id)
+    ).distinct()
+```
+
+Until this backend filter ships, the mobile client automatically falls back to matching approved business listings (`GET business/?business=<id>`) by owner `user_id` / normalized phone number.

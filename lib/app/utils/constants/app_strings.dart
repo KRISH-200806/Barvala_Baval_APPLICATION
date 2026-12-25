@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/widgets.dart';
-import 'package:sabhaya_parivar/generated/l10n.dart';
+import 'package:baravala_baval/generated/l10n.dart';
 
 class AppStrings {
   AppStrings._();

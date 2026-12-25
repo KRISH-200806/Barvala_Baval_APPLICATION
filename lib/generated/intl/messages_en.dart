@@ -433,10 +433,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "lbl_job_business": MessageLookupByLibrary.simpleMessage("Job / Business"),
     "lbl_kathiriya_parivar": MessageLookupByLibrary.simpleMessage(
-      "Sabhaya Parivar ",
+      "Baravala Baval ",
     ),
     "lbl_kathiriya_parivar_surat": MessageLookupByLibrary.simpleMessage(
-      "Sabhaya Parivar Surat",
+      "Baravala Baval",
     ),
     "lbl_language_settings": MessageLookupByLibrary.simpleMessage(
       "Language Settings",
@@ -539,8 +539,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "No village records match your search or filters.",
     ),
     "lbl_notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+    "lbl_open_external_hint": MessageLookupByLibrary.simpleMessage(
+      "Open this page in your browser to view the full document.",
+    ),
+    "lbl_open_in_browser": MessageLookupByLibrary.simpleMessage(
+      "Open in Browser",
+    ),
     "lbl_options": MessageLookupByLibrary.simpleMessage("Options"),
     "lbl_other": MessageLookupByLibrary.simpleMessage("Other"),
+    "lbl_page_unavailable": MessageLookupByLibrary.simpleMessage(
+      "Page link is currently unavailable.",
+    ),
     "lbl_password": MessageLookupByLibrary.simpleMessage("Password"),
     "lbl_passwords_do_not_match": MessageLookupByLibrary.simpleMessage(
       "Passwords do not match.",
@@ -640,10 +649,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter Resident Address",
     ),
     "lbl_sabhaya_parivar": MessageLookupByLibrary.simpleMessage(
-      "Sabhaya Parivar ",
+      "Baravala Baval ",
     ),
     "lbl_sabhaya_parivar_surat": MessageLookupByLibrary.simpleMessage(
-      "Sabhaya Parivar Surat",
+      "Baravala Baval",
     ),
     "lbl_search": MessageLookupByLibrary.simpleMessage("Search"),
     "lbl_search_business_or_service": MessageLookupByLibrary.simpleMessage(
@@ -725,6 +734,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "lbl_tap_to_upload_image": MessageLookupByLibrary.simpleMessage(
       "Tap to upload image",
+    ),
+    "lbl_terms_and_conditions": MessageLookupByLibrary.simpleMessage(
+      "Terms & Conditions",
     ),
     "lbl_title": MessageLookupByLibrary.simpleMessage("Title"),
     "lbl_title_required": MessageLookupByLibrary.simpleMessage(

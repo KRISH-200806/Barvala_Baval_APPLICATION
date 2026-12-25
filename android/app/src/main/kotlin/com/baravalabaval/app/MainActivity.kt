@@ -1,4 +1,4 @@
-package com.sabhayaparivar.app
+package com.baravalabaval.app
 
 import android.content.Intent
 import android.provider.ContactsContract
@@ -7,7 +7,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity: FlutterActivity() {
-    private val CHANNEL = "com.sabhayaparivar.app/contacts"
+    private val CHANNEL = "com.baravalabaval.app/contacts"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

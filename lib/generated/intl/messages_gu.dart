@@ -423,10 +423,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "lbl_job_business": MessageLookupByLibrary.simpleMessage("નોકરી / વ્યવસાય"),
     "lbl_kathiriya_parivar": MessageLookupByLibrary.simpleMessage(
-      "સભાયા પરિવાર",
+      "બરવાળા બાવળ",
     ),
     "lbl_kathiriya_parivar_surat": MessageLookupByLibrary.simpleMessage(
-      "સભાયા પરિવાર સુરત",
+      "બરવાળા બાવળ",
     ),
     "lbl_language_settings": MessageLookupByLibrary.simpleMessage(
       "ભાષા સેટિંગ્સ",
@@ -531,8 +531,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "તમારી શોધ અથવા ફિલ્ટર્સ સાથે કોઈ ગામ મળ્યા નથી.",
     ),
     "lbl_notifications": MessageLookupByLibrary.simpleMessage("સૂચનાઓ"),
+    "lbl_open_external_hint": MessageLookupByLibrary.simpleMessage(
+      "સંપૂર્ણ માહિતી જોવા માટે આ પેજ તમારા બ્રાઉઝરમાં ખોલો.",
+    ),
+    "lbl_open_in_browser": MessageLookupByLibrary.simpleMessage(
+      "બ્રાઉઝરમાં ખોલો",
+    ),
     "lbl_options": MessageLookupByLibrary.simpleMessage("વિકલ્પો"),
     "lbl_other": MessageLookupByLibrary.simpleMessage("બીજું"),
+    "lbl_page_unavailable": MessageLookupByLibrary.simpleMessage(
+      "આ પેજની લિંક હાલમાં ઉપલબ્ધ નથી.",
+    ),
     "lbl_password": MessageLookupByLibrary.simpleMessage("પાસવર્ડ"),
     "lbl_passwords_do_not_match": MessageLookupByLibrary.simpleMessage(
       "પાસવર્ડ મેળ ખાતા નથી.",
@@ -629,9 +638,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "lbl_resident_address": MessageLookupByLibrary.simpleMessage(
       "રહેઠાણનો સરનામું દાખલ કરો",
     ),
-    "lbl_sabhaya_parivar": MessageLookupByLibrary.simpleMessage("સભાયા પરિવાર"),
+    "lbl_sabhaya_parivar": MessageLookupByLibrary.simpleMessage("બરવાળા બાવળ"),
     "lbl_sabhaya_parivar_surat": MessageLookupByLibrary.simpleMessage(
-      "સભાયા પરિવાર સુરત",
+      "બરવાળા બાવળ",
     ),
     "lbl_search": MessageLookupByLibrary.simpleMessage("શોધ"),
     "lbl_search_business_or_service": MessageLookupByLibrary.simpleMessage(
@@ -715,6 +724,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "lbl_tap_to_upload_image": MessageLookupByLibrary.simpleMessage(
       "છબી અપલોડ કરવા માટે ટેપ કરો",
+    ),
+    "lbl_terms_and_conditions": MessageLookupByLibrary.simpleMessage(
+      "નિયમો અને શરતો",
     ),
     "lbl_title": MessageLookupByLibrary.simpleMessage("શીર્ષક"),
     "lbl_title_required": MessageLookupByLibrary.simpleMessage(

@@ -1,14 +1,14 @@
 import 'dart:developer';
 import 'dart:io';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/create_announcement_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/delete_announcement_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/get_announcements_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_business_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_user_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/update_announcement_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/user_approval_model.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/admin_model/create_announcement_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/delete_announcement_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/get_announcements_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_business_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_user_list_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/update_announcement_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/user_approval_model.dart';
 
 class AdminRepository {
   final ApiClient apiClient;

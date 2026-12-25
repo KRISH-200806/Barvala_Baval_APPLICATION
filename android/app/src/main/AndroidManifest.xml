@@ -4,7 +4,7 @@
     
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
-        android:label="Sabhaya Parivar"
+        android:label="Baravala Baval"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:extractNativeLibs="false">
@@ -54,7 +54,7 @@
         <!-- Drops duplicate OneSignal pushes (same title/body within 10s) before they are displayed -->
         <meta-data
             android:name="com.onesignal.NotificationServiceExtension"
-            android:value="com.sabhayaparivar.app.NotificationServiceExtension" />
+            android:value="com.baravalabaval.app.NotificationServiceExtension" />
         <!-- UCropActivity for image cropping -->
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"

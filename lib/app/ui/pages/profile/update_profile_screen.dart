@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/family_location_picker.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/ui/widgets/family_location_picker.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class UpdateProfileScreen extends GetItHook<AuthController> {
   UpdateProfileScreen({super.key});

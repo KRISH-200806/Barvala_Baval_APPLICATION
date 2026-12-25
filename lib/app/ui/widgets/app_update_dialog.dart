@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/services/app_version_service.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/services/app_version_service.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class AppUpdateDialog extends StatelessWidget {
   final String currentVersion;

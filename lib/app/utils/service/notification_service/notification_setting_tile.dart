@@ -2,10 +2,10 @@
 
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/permission_service.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/common_dialog_widget.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/storage/storage.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/permission_service.dart';
+import 'package:baravala_baval/app/ui/widgets/common_dialog_widget.dart';
+import 'package:baravala_baval/app/utils/helpers/storage/storage.dart';
 
 /// Notification Setting Tile - Always Enabled
 /// This widget automatically enables push notifications and shows them as always active.

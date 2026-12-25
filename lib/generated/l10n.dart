@@ -739,20 +739,20 @@ class S {
     );
   }
 
-  /// `Sabhaya Parivar Surat`
+  /// `Baravala Baval`
   String get lbl_kathiriya_parivar_surat {
     return Intl.message(
-      'Sabhaya Parivar Surat',
+      'Baravala Baval',
       name: 'lbl_kathiriya_parivar_surat',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sabhaya Parivar Surat`
+  /// `Baravala Baval`
   String get lbl_sabhaya_parivar_surat {
     return Intl.message(
-      'Sabhaya Parivar Surat',
+      'Baravala Baval',
       name: 'lbl_sabhaya_parivar_surat',
       desc: '',
       args: [],
@@ -1099,20 +1099,20 @@ class S {
     );
   }
 
-  /// `Sabhaya Parivar `
+  /// `Baravala Baval `
   String get lbl_kathiriya_parivar {
     return Intl.message(
-      'Sabhaya Parivar ',
+      'Baravala Baval ',
       name: 'lbl_kathiriya_parivar',
       desc: '',
       args: [],
     );
   }
 
-  /// `Sabhaya Parivar `
+  /// `Baravala Baval `
   String get lbl_sabhaya_parivar {
     return Intl.message(
-      'Sabhaya Parivar ',
+      'Baravala Baval ',
       name: 'lbl_sabhaya_parivar',
       desc: '',
       args: [],
@@ -3309,6 +3309,46 @@ class S {
     return Intl.message(
       'Select village',
       name: 'lbl_select_village',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms & Conditions`
+  String get lbl_terms_and_conditions {
+    return Intl.message(
+      'Terms & Conditions',
+      name: 'lbl_terms_and_conditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open in Browser`
+  String get lbl_open_in_browser {
+    return Intl.message(
+      'Open in Browser',
+      name: 'lbl_open_in_browser',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Page link is currently unavailable.`
+  String get lbl_page_unavailable {
+    return Intl.message(
+      'Page link is currently unavailable.',
+      name: 'lbl_page_unavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open this page in your browser to view the full document.`
+  String get lbl_open_external_hint {
+    return Intl.message(
+      'Open this page in your browser to view the full document.',
+      name: 'lbl_open_external_hint',
       desc: '',
       args: [],
     );

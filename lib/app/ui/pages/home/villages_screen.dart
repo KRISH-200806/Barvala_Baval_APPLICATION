@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/register_village_model.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_filter_dropdown.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/themes/button_theme.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/register_village_model.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_filter_dropdown.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/themes/button_theme.dart';
 
 class VillageItemData {
   final String name;
@@ -528,7 +528,7 @@ class VillagesScreen extends GetItHook<HomeController> {
         onTap: () {
           controller.applyMemberFilters(village: item.name);
           controller.memberApi(villageId: item.name, isRefresh: true);
-          NavigationService.to.toNamed(AppRoutes.sabhayaParivarScreen);
+          NavigationService.to.toNamed(AppRoutes.baravalaBavalScreen);
         },
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),

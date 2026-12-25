@@ -3,12 +3,12 @@ import 'dart:io';
 
 import 'package:dio/dio.dart' show CancelToken;
 
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/businessModel/all_business_get_model.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/business_creation_model.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/category_model.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/sub_catrgory_model.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/businessModel/all_business_get_model.dart';
+import 'package:baravala_baval/app/data/models/business_model/business_creation_model.dart';
+import 'package:baravala_baval/app/data/models/business_model/category_model.dart';
+import 'package:baravala_baval/app/data/models/business_model/sub_catrgory_model.dart';
 
 class BusinessRepository {
   final ApiClient apiClient;

@@ -3,9 +3,9 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart' hide Response, FormData, MultipartFile;
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/data/apis/interceptors/language_interceptor.dart';
-import 'package:sabhaya_parivar/app/services/session_manager.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/interceptors/language_interceptor.dart';
+import 'package:baravala_baval/app/services/session_manager.dart';
 
 // ignore: constant_identifier_names
 enum RequestType { GET, POST, PUT, DELETE, MULTIPART_POST, MULTIPART_PUT }

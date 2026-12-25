@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_user_list_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_user_list_model.dart';
 
 void main() {
   group('UsersResponseModel.fromJson', () {

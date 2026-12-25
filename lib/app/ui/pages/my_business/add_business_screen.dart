@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/controllers/business_controller.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/category_model.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/sub_catrgory_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/themes/button_theme.dart';
+import 'package:baravala_baval/app/controllers/business_controller.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/business_model/category_model.dart';
+import 'package:baravala_baval/app/data/models/business_model/sub_catrgory_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/themes/button_theme.dart';
 
 class AddBusinessScreen extends GetItHook<BusinessController> {
   final Map<String, dynamic>? _constructorBusinessData;
@@ -131,7 +131,7 @@ class AddBusinessScreen extends GetItHook<BusinessController> {
                 fontWeight: FontWeight.w500,
               ),
               decoration: InputDecoration(
-                hintText: 'e.g. Sabhaya Realty',
+                hintText: 'e.g. Baravala Realty',
                 hintStyle: TextStyle(
                   color: const Color(0xFF94A3B8),
                   fontSize: 14.sp,

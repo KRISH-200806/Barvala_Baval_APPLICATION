@@ -14,18 +14,18 @@ import 'dart:io' as _i497;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:sabhaya_parivar/app/controllers/app_controller.dart' as _i593;
-import 'package:sabhaya_parivar/app/controllers/auth_controller.dart' as _i34;
-import 'package:sabhaya_parivar/app/controllers/business_controller.dart'
+import 'package:baravala_baval/app/controllers/app_controller.dart' as _i593;
+import 'package:baravala_baval/app/controllers/auth_controller.dart' as _i34;
+import 'package:baravala_baval/app/controllers/business_controller.dart'
     as _i530;
-import 'package:sabhaya_parivar/app/controllers/home_controller.dart' as _i772;
-import 'package:sabhaya_parivar/app/controllers/setting_controller.dart'
+import 'package:baravala_baval/app/controllers/home_controller.dart' as _i772;
+import 'package:baravala_baval/app/controllers/setting_controller.dart'
     as _i167;
-import 'package:sabhaya_parivar/app/data/services/authService/auth_service.dart'
+import 'package:baravala_baval/app/data/services/authService/auth_service.dart'
     as _i915;
-import 'package:sabhaya_parivar/app/data/services/common/socket_service.dart'
+import 'package:baravala_baval/app/data/services/common/socket_service.dart'
     as _i73;
-import 'package:sabhaya_parivar/app/utils/helpers/injectable_properties/injectable_properties.dart'
+import 'package:baravala_baval/app/utils/helpers/injectable_properties/injectable_properties.dart'
     as _i438;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 

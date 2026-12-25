@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_business_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_business_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
 
 class BusinessPendingApprovalScreen extends GetItHook<SettingController> {
   const BusinessPendingApprovalScreen({super.key});

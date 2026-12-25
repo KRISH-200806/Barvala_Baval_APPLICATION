@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/controllers/business_controller.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/controllers/business_controller.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 /// Shows the Business Report flow starting from the Report Dialog to Confirm Dialog.
 void showReportBusinessDialog(

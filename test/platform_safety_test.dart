@@ -2,9 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable_properties/injectable_properties.dart';
-import 'package:sabhaya_parivar/main.dart';
+import 'package:baravala_baval/app/ui/pages/setting/privacy_policy_screen.dart';
+import 'package:baravala_baval/app/ui/pages/setting/terms_and_conditions_screen.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable_properties/injectable_properties.dart';
+import 'package:baravala_baval/generated/l10n.dart';
+import 'package:baravala_baval/main.dart';
 
 class _TestRegisterModule extends RegisterModule {}
 
@@ -14,8 +17,9 @@ class _FakeAppController extends AppController {
 }
 
 void main() {
-  setUpAll(() {
+  setUpAll(() async {
     dotenv.testLoad(fileInput: 'BASE_URL=https://example.com/api/');
+    await S.load(const Locale('en'));
   });
 
   tearDown(() {
@@ -52,5 +56,40 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     }
   });
+
+  testWidgets(
+    'PrivacyPolicyScreen and TermsAndConditionsScreen build safely without WebViewPlatform',
+    (tester) async {
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(400, 812),
+          builder: (_, __) => GetMaterialApp(
+            theme: SpAppTheme.lightTheme,
+            localizationsDelegates: const [S.delegate],
+            supportedLocales: S.delegate.supportedLocales,
+            home: const PrivacyPolicyScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Page link is currently unavailable.'), findsOneWidget);
+
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(400, 812),
+          builder: (_, __) => GetMaterialApp(
+            theme: SpAppTheme.lightTheme,
+            localizationsDelegates: const [S.delegate],
+            supportedLocales: S.delegate.supportedLocales,
+            home: const TermsAndConditionsScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Open in Browser'), findsOneWidget);
+    },
+  );
 }
 

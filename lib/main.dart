@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/generated/l10n.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/generated/l10n.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:sabhaya_parivar/app/ui/pages/not_found/not_found_screen.dart';
+import 'package:baravala_baval/app/ui/pages/not_found/not_found_screen.dart';
 import 'package:toastification/toastification.dart';
 
 Future<void> main() async {
@@ -61,7 +61,7 @@ class _MyAppState extends State<MyApp> {
                   right: false,
                   child: GetMaterialApp(
                   debugShowCheckedModeBanner: false,
-                  title: 'Sabhaya Parivar',
+                  title: 'Baravala Baval',
                   getPages: AppPages.routes,
                   initialRoute: AppRoutes.splash,
                   unknownRoute: GetPage(

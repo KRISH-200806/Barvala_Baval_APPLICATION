@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/get_announcements_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/admin_model/get_announcements_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class AddAnnouncementScreen extends GetItHook<SettingController> {
   final Announcement? announcement;
@@ -136,7 +136,7 @@ class AddAnnouncementScreen extends GetItHook<SettingController> {
               Gap(6.w),
               Expanded(
                 child: Text(
-                  'This announcement will be visible to all Sabhaya Parivar members across the app.',
+                  'This announcement will be visible to all Baravala Baval members across the app.',
                   style: TextStyle(
                     color: const Color(0xFF64748B),
                     fontSize: 12.sp,

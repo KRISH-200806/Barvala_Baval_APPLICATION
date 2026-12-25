@@ -3,8 +3,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/Interceptor/token_interceptor.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/app/utils/helpers/Interceptor/token_interceptor.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Always answers with the "invalid token" body.

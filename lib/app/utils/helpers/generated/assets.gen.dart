@@ -214,9 +214,6 @@ class $AssetsImagesSvgGen {
 
   /// Directory path: assets/images/svg/other
   $AssetsImagesSvgOtherGen get other => const $AssetsImagesSvgOtherGen();
-
-  /// Directory path: assets/images/svg/splash
-  $AssetsImagesSvgSplashGen get splash => const $AssetsImagesSvgSplashGen();
 }
 
 class $AssetsImagesPngOtherGen {
@@ -280,16 +277,6 @@ class $AssetsImagesSvgOtherGen {
 
   /// List of all assets
   List<SvgGenImage> get values => [icCategory, icLocation, icLocation1, icSubCategory, icVillage, svgBgLeft, svgBgRight];
-}
-
-class $AssetsImagesSvgSplashGen {
-  const $AssetsImagesSvgSplashGen();
-
-  /// File path: assets/images/svg/splash/svg_splash.svg
-  SvgGenImage get svgSplash => const SvgGenImage('assets/images/svg/splash/svg_splash.svg');
-
-  /// List of all assets
-  List<SvgGenImage> get values => [svgSplash];
 }
 
 abstract final class Assets {

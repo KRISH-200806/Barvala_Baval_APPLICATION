@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/utils/constants/app_strings.dart';
+import 'package:baravala_baval/app/utils/constants/app_strings.dart';
 import 'package:flutter/services.dart';
 
 /// List of 50+ Sabhaya surname variations to remove (case-insensitive)

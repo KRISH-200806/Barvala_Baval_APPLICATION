@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/logger.dart';
+import 'package:baravala_baval/app/utils/helpers/logger.dart';
 
 /// Centralized service for managing Firebase Analytics.
 /// Adheres to `.agents/rules/production-security-logging.md` and `.agents/rules/store-compliance.md`.

@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "sabhaya_parivar" "\0"
+            VALUE "FileDescription", "Baravala Baval" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "sabhaya_parivar" "\0"
+            VALUE "InternalName", "baravala_baval" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "sabhaya_parivar.exe" "\0"
-            VALUE "ProductName", "sabhaya_parivar" "\0"
+            VALUE "OriginalFilename", "baravala_baval.exe" "\0"
+            VALUE "ProductName", "Baravala Baval" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

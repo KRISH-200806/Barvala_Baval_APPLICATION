@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 /// Helper function to show the Material 3 confirmation dialog for blocking a user.
 Future<void> showBlockUserDialog({

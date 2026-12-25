@@ -1,16 +1,16 @@
 import 'dart:async';
-import 'package:sabhaya_parivar/app/utils/helpers/Interceptor/token_interceptor.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/cache/cache_options.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.config.dart';
+import 'package:baravala_baval/app/utils/helpers/Interceptor/token_interceptor.dart';
+import 'package:baravala_baval/app/utils/helpers/cache/cache_options.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.config.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart' as i;
-import 'package:sabhaya_parivar/app/utils/helpers/storage/storage.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/onesignal_service.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/permission_service.dart';
+import 'package:baravala_baval/app/utils/helpers/storage/storage.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/onesignal_service.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/permission_service.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 

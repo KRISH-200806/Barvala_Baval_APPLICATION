@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/controllers/business_controller.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/controllers/business_controller.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
 
 class MyBusinessCard extends StatelessWidget {
   final String profileImage;

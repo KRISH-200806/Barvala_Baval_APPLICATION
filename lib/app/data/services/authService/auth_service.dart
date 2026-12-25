@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/auth_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/sub_district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/village_list_model.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/authModel/auth_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/sub_district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/village_list_model.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'auth_service.g.dart';

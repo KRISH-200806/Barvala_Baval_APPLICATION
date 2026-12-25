@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/storage/storage.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/storage/storage.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
 
 /// ValueNotifier to track if user is currently in chat/message screen
 /// Used to suppress notifications when user is actively viewing messages
@@ -137,7 +137,7 @@ class OneSignalService {
 
   /// Show in-app notification when app is in foreground
   /// IMPORTANT: The app must ring out when a trip (order) comes.
-  /// Notification sound (Unique and distinct for Sabhaya Only) is very important and needed.
+  /// Notification sound (Unique and distinct for Baravala Baval Only) is very important and needed.
   static void _showInAppNotification(OSNotification notification) {
     Logger.log('🔔 [OneSignal] Showing in-app notification: ${notification.title}');
     Logger.log('   Body: ${notification.body}');
@@ -401,7 +401,7 @@ class OneSignalService {
   }
 
   /// Show local notification with sound for all notifications
-  /// IMPORTANT: Notification sound (Unique and distinct for Sabhaya Only) is very important and needed.
+  /// IMPORTANT: Notification sound (Unique and distinct for Baravala Baval Only) is very important and needed.
   static Future<void> showLocalNotification(Map<String, dynamic> response, {String? notificationId}) async {
     try {
       final title = response['title'] ?? 'No Title';

@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/family_location_picker.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/terms_and_conditions_widget.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/ui/widgets/family_location_picker.dart';
+import 'package:baravala_baval/app/ui/widgets/terms_and_conditions_widget.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class SignUpScreen extends GetItHook<AuthController> {
   SignUpScreen({super.key});

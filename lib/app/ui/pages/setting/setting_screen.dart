@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/ui/pages/my_business/my_business_screen.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/ui/pages/my_business/my_business_screen.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class SettingScreen extends GetItHook<SettingController> {
   const SettingScreen({super.key});

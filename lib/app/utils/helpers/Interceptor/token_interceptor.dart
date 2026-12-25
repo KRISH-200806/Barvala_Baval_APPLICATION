@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/extensions/extensions.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/app/utils/helpers/extensions/extensions.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
 
 class TokenInterceptor extends Interceptor {
   TokenInterceptor({required this.dio});

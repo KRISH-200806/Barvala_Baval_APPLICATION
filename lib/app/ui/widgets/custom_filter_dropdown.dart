@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class CustomFilterDropdown extends StatefulWidget {
   final List<String> items;

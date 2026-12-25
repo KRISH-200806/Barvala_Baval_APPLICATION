@@ -3,13 +3,13 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/member_details_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_complete_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/update_profile_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/user_profile_model.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/profile/member_details_model.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_complete_model.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_model.dart';
+import 'package:baravala_baval/app/data/models/profile/update_profile_model.dart';
+import 'package:baravala_baval/app/data/models/profile/user_profile_model.dart';
 
 class ProfileRepository {
   final ApiClient apiClient;
@@ -19,6 +19,9 @@ class ProfileRepository {
   Future<UserListResponse> profileApi(
     String? villageId, {
     String? name,
+    String? businessId,
+    String? categoryId,
+    String? subCategoryId,
     int page = 1,
     int pageSize = 10,
     CancelToken? cancelToken,
@@ -28,6 +31,17 @@ class ProfileRepository {
 
       if (villageId != null && villageId.isNotEmpty) {
         queryParams.add('village=${Uri.encodeQueryComponent(villageId)}');
+      }
+      if (businessId != null && businessId.isNotEmpty) {
+        queryParams.add('business=${Uri.encodeQueryComponent(businessId)}');
+      }
+      if (categoryId != null && categoryId.isNotEmpty) {
+        queryParams.add('category=${Uri.encodeQueryComponent(categoryId)}');
+      }
+      if (subCategoryId != null && subCategoryId.isNotEmpty) {
+        queryParams.add(
+          'sub_category=${Uri.encodeQueryComponent(subCategoryId)}',
+        );
       }
       if (name != null && name.isNotEmpty) {
         queryParams.add('name=${Uri.encodeQueryComponent(name)}');

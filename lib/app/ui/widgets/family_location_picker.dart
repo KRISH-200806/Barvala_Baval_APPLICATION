@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/sub_district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/village_list_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/models/villageData/district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/sub_district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/village_list_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 /// Shared family origin location card with searchable District, Taluka,
 /// and Village dropdown pickers.

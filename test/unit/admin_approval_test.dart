@@ -5,9 +5,9 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sabhaya_parivar/app/controllers/setting_controller.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/app/controllers/setting_controller.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Fake HTTP layer: each request waits on a completer the test controls.

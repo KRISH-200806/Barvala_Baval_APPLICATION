@@ -1,16 +1,16 @@
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:injectable/injectable.dart' as i;
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/admin_repository.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/get_announcements_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_business_model.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_user_list_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/generated/l10n.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/repository/admin_repository.dart';
+import 'package:baravala_baval/app/data/models/admin_model/get_announcements_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_business_model.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_user_list_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/generated/l10n.dart';
 
 import 'package:image_cropper/image_cropper.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/app_image_cropper.dart';
+import 'package:baravala_baval/app/utils/helpers/app_image_cropper.dart';
 
 @i.lazySingleton
 @i.injectable

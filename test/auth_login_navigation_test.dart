@@ -4,18 +4,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:retrofit/retrofit.dart';
-import 'package:sabhaya_parivar/app/controllers/auth_controller.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/auth_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/sub_district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/village_list_model.dart';
-import 'package:sabhaya_parivar/app/data/services/authService/auth_service.dart';
-import 'package:sabhaya_parivar/app/routes/app_routes.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/sign_in_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/authentication/sign_up_screen.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
-import 'package:sabhaya_parivar/app/utils/themes/app_theme.dart';
-import 'package:sabhaya_parivar/generated/l10n.dart';
+import 'package:baravala_baval/app/controllers/auth_controller.dart';
+import 'package:baravala_baval/app/data/models/authModel/auth_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/sub_district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/village_list_model.dart';
+import 'package:baravala_baval/app/data/services/authService/auth_service.dart';
+import 'package:baravala_baval/app/routes/app_routes.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/sign_in_screen.dart';
+import 'package:baravala_baval/app/ui/pages/authentication/sign_up_screen.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/app/utils/themes/app_theme.dart';
+import 'package:baravala_baval/generated/l10n.dart';
 
 class _CapturingAuthService implements AuthService {
   String? capturedCreds;
@@ -141,6 +141,9 @@ void main() {
         'bhuvakrish25@gmail.com',
       );
       await tester.enterText(find.byType(TextFormField).at(1), 'Krish123');
+      await tester.pump();
+
+      FocusManager.instance.primaryFocus?.unfocus();
       await tester.pump();
 
       await tester.ensureVisible(find.text('Login'));

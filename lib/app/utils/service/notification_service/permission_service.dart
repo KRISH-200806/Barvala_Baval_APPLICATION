@@ -1,8 +1,8 @@
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/logger.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/storage/storage.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/onesignal_service.dart';
+import 'package:baravala_baval/app/utils/helpers/logger.dart';
+import 'package:baravala_baval/app/utils/helpers/storage/storage.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/onesignal_service.dart';
 
 class PermissionService {
   // Request notification permission

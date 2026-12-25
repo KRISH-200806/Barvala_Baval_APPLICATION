@@ -24,7 +24,7 @@ class Prefobj {
 class HivePreferences {
   HivePreferences._();
 
-  static const String _boxName = 'sabhaya_parivar_box';
+  static const String _boxName = 'baravala_baval_box';
   Box? _box;
 
   /// Initialize the Hive box

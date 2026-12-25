@@ -1,15 +1,13 @@
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_model.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_filter_dropdown.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_user_card.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/themes/button_theme.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_model.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_filter_dropdown.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_user_card.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/themes/button_theme.dart';
 
-typedef KathiriyaParivarScreen = SabhayaParivarScreen;
-
-class SabhayaParivarScreen extends GetItHook<HomeController> {
-  SabhayaParivarScreen({super.key});
+class BaravalaBavalScreen extends GetItHook<HomeController> {
+  BaravalaBavalScreen({super.key});
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final ScrollController _scrollController = ScrollController();
@@ -25,7 +23,8 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           if (controller.selectedMemberVillageFilter.value != null ||
-              controller.selectedMemberDistrictFilter.value != null) {
+              controller.selectedMemberDistrictFilter.value != null ||
+              controller.activeMemberBusinessFilterId != null) {
             controller.resetMemberFilters();
             controller.memberApi(villageId: '', isRefresh: true);
           }
@@ -357,7 +356,7 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
               return GestureDetector(
                 onTap: () {
                   controller.searchController.clear();
-                  controller.filterMembersLocal();
+                  controller.debouncedMemberSearch('');
                 },
                 child: Padding(
                   padding: EdgeInsets.all(4.w),
@@ -393,7 +392,11 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
         controller.searchController.clear();
         await controller.memberApi(
           searchQuery: null,
-          villageId: null,
+          villageId: controller.selectedMemberVillageFilter.value,
+          businessId: controller.activeMemberBusinessFilterId,
+          categoryId: controller.selectedMemberBusinessCategoryFilter.value,
+          subCategoryId:
+              controller.selectedMemberBusinessSubCategoryFilter.value,
           isRefresh: true,
         );
       },
@@ -541,87 +544,25 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
     );
   }
 
-  /// Original Location Filter Bottom Sheet (District -> SubDistrict -> Village)
+  /// Business Filter Bottom Sheet (Main Category -> Sub-Category)
   void _openFilterBottomSheet() {
-    final authController = getIt<AuthController>();
-
-    // 1. Fetch district list if not already loaded
-    if (authController.districtList.value.isEmpty) {
-      authController.fetchDistrictList();
+    if (controller.mainCategoryData.value == null ||
+        controller.mainCategoryData.value?.data == null ||
+        controller.mainCategoryData.value!.data!.isEmpty) {
+      controller.mainCategoryApi();
     }
 
-    // 2. Resolve initial selected District ID
-    String? initialDistrictId;
-    final currentDistrictFilter = controller.selectedMemberDistrictFilter.value;
-    if (currentDistrictFilter != null && currentDistrictFilter.isNotEmpty) {
-      final match = authController.districtList.value.firstWhereOrNull(
-        (d) =>
-            d.districtName?.trim().toLowerCase() ==
-                currentDistrictFilter.trim().toLowerCase() ||
-            d.id?.toString() == currentDistrictFilter,
-      );
-      if (match != null) {
-        initialDistrictId = match.id?.toString();
-      } else {
-        initialDistrictId = currentDistrictFilter;
-      }
-    }
+    final tempSelectedCategory = Rxn<String>(
+      controller.selectedMemberBusinessCategoryFilter.value,
+    );
+    final tempSelectedSubCategory = Rxn<String>(
+      controller.selectedMemberBusinessSubCategoryFilter.value,
+    );
 
-    // Pre-fetch sub-districts if a district is active
-    if (initialDistrictId != null && initialDistrictId.isNotEmpty) {
-      if (authController.subDistrictList.value.isEmpty ||
-          authController.selectedDistrict.value != initialDistrictId) {
-        authController.fetchSubDistrictList(initialDistrictId);
-      }
+    if (tempSelectedCategory.value != null &&
+        tempSelectedCategory.value!.trim().isNotEmpty) {
+      controller.subCategoryApi(id: tempSelectedCategory.value!.trim());
     }
-
-    // 3. Resolve initial selected Sub-District ID
-    String? initialSubDistrictId;
-    final currentSubDistrictFilter =
-        controller.selectedMemberSubDistrictFilter.value;
-    if (currentSubDistrictFilter != null &&
-        currentSubDistrictFilter.isNotEmpty) {
-      final match = authController.subDistrictList.value.firstWhereOrNull(
-        (sd) =>
-            sd.subDistrictName?.trim().toLowerCase() ==
-                currentSubDistrictFilter.trim().toLowerCase() ||
-            sd.id?.toString() == currentSubDistrictFilter,
-      );
-      if (match != null) {
-        initialSubDistrictId = match.id?.toString();
-      } else {
-        initialSubDistrictId = currentSubDistrictFilter;
-      }
-    }
-
-    // Pre-fetch villages if a sub-district is active
-    if (initialSubDistrictId != null && initialSubDistrictId.isNotEmpty) {
-      if (authController.villageList.value.isEmpty ||
-          authController.selectedSubDistrict.value != initialSubDistrictId) {
-        authController.fetchVillageList(initialSubDistrictId);
-      }
-    }
-
-    // 4. Resolve initial selected Village ID
-    String? initialVillageId;
-    final currentVillageFilter = controller.selectedMemberVillageFilter.value;
-    if (currentVillageFilter != null && currentVillageFilter.isNotEmpty) {
-      final match = authController.villageList.value.firstWhereOrNull(
-        (v) =>
-            v.villageName?.trim().toLowerCase() ==
-                currentVillageFilter.trim().toLowerCase() ||
-            v.id?.toString() == currentVillageFilter,
-      );
-      if (match != null) {
-        initialVillageId = match.id?.toString();
-      } else {
-        initialVillageId = currentVillageFilter;
-      }
-    }
-
-    final selectedDistrictFilter = Rxn<String>(initialDistrictId);
-    final selectedSubDistrictFilter = Rxn<String>(initialSubDistrictId);
-    final selectedVillageFilter = Rxn<String>(initialVillageId);
 
     showModalBottomSheet(
       isScrollControlled: true,
@@ -652,16 +593,10 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
                     ),
                     TextButton(
                       onPressed: () {
-                        selectedDistrictFilter.value = null;
-                        selectedSubDistrictFilter.value = null;
-                        selectedVillageFilter.value = null;
-                        authController.selectedDistrict.value = '';
-                        authController.selectedSubDistrict.value = '';
-                        authController.selectedVillage.value = '';
-                        authController.subDistrictList.value = [];
-                        authController.villageList.value = [];
+                        tempSelectedCategory.value = null;
+                        tempSelectedSubCategory.value = null;
                         controller.resetMemberFilters();
-                        Get.back();
+                        NavigationService.to.back();
                       },
                       child: Text(
                         AppStrings.T.lbl_reset,
@@ -675,9 +610,9 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
                   ],
                 ),
                 Gap(16.h),
-                // District Filter
+                // Main Category Filter
                 Text(
-                  AppStrings.T.lbl_district_with_guj,
+                  AppStrings.T.lbl_select_main_category,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -686,75 +621,36 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
                 ),
                 Gap(8.h),
                 Obx(() {
-                  if (authController.isLoadingDistrict.value &&
-                      authController.districtList.value.isEmpty) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 14.h,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          width: 1.5.w,
-                          color: Get.theme.customColors.greyBorder!,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppStrings.T.lbl_please_wait,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: const Color(0xFF94A3B8),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 16.w,
-                            height: 16.w,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
-
-                  final Map<String, String> districtNamesMap = {
-                    for (var district in authController.districtList.value)
-                      if (district.id != null)
-                        district.id.toString(): district.districtName ?? '',
+                  final categories =
+                      controller.mainCategoryData.value?.data ?? [];
+                  final Map<String, String> categoryNamesMap = {
+                    for (var category in categories)
+                      if (category.id != null)
+                        category.id.toString(): category.name ?? '',
                   };
 
                   return CustomFilterDropdown(
-                    items: authController.districtList.value
-                        .where((d) => d.id != null)
-                        .map((d) => d.id.toString())
+                    items: categories
+                        .where((c) => c.id != null)
+                        .map((c) => c.id.toString())
                         .toList(),
-                    itemNamesMap: districtNamesMap,
-                    hintText: AppStrings.T.lbl_district_with_guj,
-                    selectedValue: selectedDistrictFilter,
+                    itemNamesMap: categoryNamesMap,
+                    hintText: AppStrings.T.lbl_select_main_category,
+                    selectedValue: tempSelectedCategory,
                     onChange: (value) {
-                      if (value != null) {
-                        selectedDistrictFilter.value = value;
-                        authController.selectedDistrict.value = value;
-                        selectedSubDistrictFilter.value = null;
-                        selectedVillageFilter.value = null;
-                        authController.selectedSubDistrict.value = '';
-                        authController.selectedVillage.value = '';
-                        authController.subDistrictList.value = [];
-                        authController.villageList.value = [];
-                        authController.fetchSubDistrictList(value);
+                      if (value != null && value.trim().isNotEmpty) {
+                        tempSelectedCategory.value = value;
+                        tempSelectedSubCategory.value = null;
+                        controller.subCategoryData.value = null;
+                        controller.subCategoryApi(id: value.trim());
                       }
                     },
                   );
                 }),
                 Gap(16.h),
-                // Sub-District Filter
+                // Sub-Category Filter
                 Text(
-                  AppStrings.T.lbl_sub_district_with_guj,
+                  AppStrings.T.lbl_select_sub_category,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -763,136 +659,79 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
                 ),
                 Gap(8.h),
                 Obx(() {
-                  if (authController.isLoadingSubDistrict.value &&
-                      authController.subDistrictList.value.isEmpty) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 14.h,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          width: 1.5.w,
-                          color: Get.theme.customColors.greyBorder!,
+                  final hasMainCategory =
+                      tempSelectedCategory.value != null &&
+                      tempSelectedCategory.value!.isNotEmpty;
+                  final subCategories = controller.subCategoryData.value?.data;
+                  final hasSubCategories =
+                      subCategories != null && subCategories.isNotEmpty;
+
+                  if (!hasMainCategory || !hasSubCategories) {
+                    return Opacity(
+                      opacity: 0.5,
+                      child: IgnorePointer(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 12.h,
+                            horizontal: 16.w,
+                          ),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color:
+                                  Get.theme.customColors.greyBorder ??
+                                  const Color(0xFFE2E8F0),
+                              width: 1.5.w,
+                            ),
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Row(
+                            children: [
+                              Text(
+                                !hasMainCategory
+                                    ? AppStrings
+                                          .T
+                                          .lbl_select_main_category_first
+                                    : (controller.isLoadingSubCategory.value
+                                          ? AppStrings.T.lbl_loading_categories
+                                          : AppStrings
+                                                .T
+                                                .lbl_no_sub_categories_available),
+                                style: Get.theme.textTheme.bodyMedium!.copyWith(
+                                  fontSize: 16.sp,
+                                  color: Get.theme.customColors.black,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                              const Spacer(),
+                              Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                size: 24.sp,
+                                color: const Color(0xFF64748B),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppStrings.T.lbl_please_wait,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: const Color(0xFF94A3B8),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 16.w,
-                            height: 16.w,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
-                          ),
-                        ],
                       ),
                     );
                   }
 
-                  final Map<String, String> subDistrictNamesMap = {
-                    for (var subDistrict
-                        in authController.subDistrictList.value)
-                      if (subDistrict.id != null)
-                        subDistrict.id.toString():
-                            subDistrict.subDistrictName ?? '',
+                  final Map<String, String> subCategoryNamesMap = {
+                    for (var subCategory in subCategories)
+                      if (subCategory.id != null)
+                        subCategory.id.toString(): subCategory.name ?? '',
                   };
 
                   return CustomFilterDropdown(
-                    items: authController.subDistrictList.value
-                        .where((sd) => sd.id != null)
-                        .map((sd) => sd.id.toString())
+                    items: subCategories
+                        .where((sc) => sc.id != null)
+                        .map((sc) => sc.id.toString())
                         .toList(),
-                    itemNamesMap: subDistrictNamesMap,
-                    hintText: AppStrings.T.lbl_sub_district_with_guj,
-                    selectedValue: selectedSubDistrictFilter,
+                    itemNamesMap: subCategoryNamesMap,
+                    hintText: AppStrings.T.lbl_select_sub_category,
+                    selectedValue: tempSelectedSubCategory,
                     onChange: (value) {
                       if (value != null) {
-                        selectedSubDistrictFilter.value = value;
-                        authController.selectedSubDistrict.value = value;
-                        selectedVillageFilter.value = null;
-                        authController.selectedVillage.value = '';
-                        authController.villageList.value = [];
-                        authController.fetchVillageList(value);
-                      }
-                    },
-                  );
-                }),
-                Gap(16.h),
-                // Village Filter
-                Text(
-                  AppStrings.T.lbl_vilage_with_guj,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
-                    color: const Color(0xFF202938),
-                  ),
-                ),
-                Gap(8.h),
-                Obx(() {
-                  if (authController.isLoadingVillage.value &&
-                      authController.villageList.value.isEmpty) {
-                    return Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 16.w,
-                        vertical: 14.h,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20.r),
-                        border: Border.all(
-                          width: 1.5.w,
-                          color: Get.theme.customColors.greyBorder!,
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            AppStrings.T.lbl_please_wait,
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: const Color(0xFF94A3B8),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 16.w,
-                            height: 16.w,
-                            child: const CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }
-
-                  final Map<String, String> villageNamesMap = {
-                    for (var village in authController.villageList.value)
-                      if (village.id != null)
-                        village.id.toString(): village.villageName ?? '',
-                  };
-
-                  return CustomFilterDropdown(
-                    items: authController.villageList.value
-                        .where((v) => v.id != null)
-                        .map((v) => v.id.toString())
-                        .toList(),
-                    itemNamesMap: villageNamesMap,
-                    hintText: AppStrings.T.lbl_vilage_with_guj,
-                    selectedValue: selectedVillageFilter,
-                    onChange: (value) {
-                      if (value != null) {
-                        selectedVillageFilter.value = value;
-                        authController.selectedVillage.value = value;
+                        tempSelectedSubCategory.value = value;
                       }
                     },
                   );
@@ -909,53 +748,11 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
                     Get.context!,
                   ),
                   onPressed: () {
-                    String? districtName;
-                    String? subDistrictName;
-                    String? villageName;
-
-                    if (selectedDistrictFilter.value != null &&
-                        selectedDistrictFilter.value!.isNotEmpty) {
-                      final district = authController.districtList.value
-                          .firstWhereOrNull(
-                            (d) =>
-                                d.id?.toString() ==
-                                selectedDistrictFilter.value,
-                          );
-                      districtName =
-                          district?.districtName ??
-                          selectedDistrictFilter.value;
-                    }
-
-                    if (selectedSubDistrictFilter.value != null &&
-                        selectedSubDistrictFilter.value!.isNotEmpty) {
-                      final subDistrict = authController.subDistrictList.value
-                          .firstWhereOrNull(
-                            (sd) =>
-                                sd.id?.toString() ==
-                                selectedSubDistrictFilter.value,
-                          );
-                      subDistrictName =
-                          subDistrict?.subDistrictName ??
-                          selectedSubDistrictFilter.value;
-                    }
-
-                    if (selectedVillageFilter.value != null &&
-                        selectedVillageFilter.value!.isNotEmpty) {
-                      final village = authController.villageList.value
-                          .firstWhereOrNull(
-                            (v) =>
-                                v.id?.toString() == selectedVillageFilter.value,
-                          );
-                      villageName =
-                          village?.villageName ?? selectedVillageFilter.value;
-                    }
-
-                    controller.applyMemberFilters(
-                      district: districtName,
-                      subDistrict: subDistrictName,
-                      village: villageName,
+                    controller.applyMemberBusinessFilter(
+                      categoryId: tempSelectedCategory.value,
+                      subCategoryId: tempSelectedSubCategory.value,
                     );
-                    Get.back();
+                    NavigationService.to.back();
                   },
                 ),
                 Gap(10.h),
@@ -976,7 +773,8 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
     // Defer reset to avoid "setState called when widget tree was locked" during unmount
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (controller.selectedMemberVillageFilter.value != null ||
-          controller.selectedMemberDistrictFilter.value != null) {
+          controller.selectedMemberDistrictFilter.value != null ||
+          controller.activeMemberBusinessFilterId != null) {
         controller.resetMemberFilters();
         controller.memberApi(villageId: '', isRefresh: true);
       }
@@ -988,6 +786,6 @@ class SabhayaParivarScreen extends GetItHook<HomeController> {
     controller.memberApi(
       villageId: controller.selectedMemberVillageFilter.value,
     );
-    getIt<AuthController>().fetchDistrictList();
+    controller.mainCategoryApi();
   }
 }

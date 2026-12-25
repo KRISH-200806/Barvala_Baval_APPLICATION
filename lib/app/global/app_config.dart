@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
 
 class AppConfig {
   AppConfig._();

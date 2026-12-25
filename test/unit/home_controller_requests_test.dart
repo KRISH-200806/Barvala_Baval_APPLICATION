@@ -5,9 +5,9 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sabhaya_parivar/app/controllers/home_controller.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/app/controllers/home_controller.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Fake HTTP layer: each request waits on a completer the test controls.
@@ -213,4 +213,62 @@ void main() {
     expect(memberRequests(), isEmpty);
     expect(adapter.forPath('/business/'), isEmpty);
   });
+
+  test(
+    'member business filter sends category/sub_category/business params, paginates page 2, and reset restores unfiltered list',
+    () async {
+      final initial = controller.memberApi();
+      await _settle();
+      memberRequests().single.reply(_membersPage(['m1', 'm2', 'm3'], count: 3));
+      await initial;
+
+      controller.applyMemberBusinessFilter(
+        categoryId: 'cat-1',
+        subCategoryId: 'sub-2',
+      );
+      await _settle();
+
+      final req = memberRequests().last;
+      expect(req.query['business'], 'sub-2');
+      expect(req.query['category'], 'cat-1');
+      expect(req.query['sub_category'], 'sub-2');
+
+      req.reply(
+        _membersPage(
+          List.generate(10, (i) => 'm${i + 1}'),
+          count: 15,
+          next: 'p2',
+        ),
+      );
+      await _settle();
+
+      expect(controller.activeMemberFilterCount, 2);
+      expect(controller.hasMoreMembers.value, isTrue);
+      expect(adapter.forPath('/business/'), isEmpty);
+
+      // Page 2 must preserve business/category/sub_category params
+      unawaited(controller.loadMoreMembers());
+      await _settle();
+      final page2 = memberRequests().last;
+      expect(page2.query['page'], '2');
+      expect(page2.query['business'], 'sub-2');
+      expect(page2.query['category'], 'cat-1');
+      expect(page2.query['sub_category'], 'sub-2');
+      page2.reply(_membersPage(['m11', 'm12'], count: 12));
+      await _settle();
+      expect(controller.filteredMembers, hasLength(12));
+
+      // Reset clears filter and fetches unfiltered members
+      controller.resetMemberFilters();
+      await _settle();
+      expect(controller.activeMemberFilterCount, 0);
+      final resetReq = memberRequests().last;
+      expect(resetReq.query.containsKey('business'), isFalse);
+      expect(resetReq.query.containsKey('category'), isFalse);
+      expect(resetReq.query.containsKey('sub_category'), isFalse);
+      resetReq.reply(_membersPage(['m1', 'm2', 'm3'], count: 3));
+      await _settle();
+      expect(controller.filteredMembers, hasLength(3));
+    },
+  );
 }

@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/utils/constants/app_strings.dart';
+import 'package:baravala_baval/app/utils/constants/app_strings.dart';
 
 class MemberDetailsResponse {
   final bool status;

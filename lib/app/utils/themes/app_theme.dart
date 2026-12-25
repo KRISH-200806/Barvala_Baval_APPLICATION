@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class SpAppTheme {
   SpAppTheme._();

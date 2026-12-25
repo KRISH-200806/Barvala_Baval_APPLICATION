@@ -1,8 +1,8 @@
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
 
 class AssetConstants {
   //images/svg/splash
-  static String svgSplash = Assets.images.svg.splash.svgSplash.path;
+  static String svgSplash = Assets.images.png.other.pngSplash.path;
 
   //images/pngs/homne/
 
@@ -93,7 +93,7 @@ class AssetConstants {
   static String pngBgRight = Assets.images.png.other.pngBgRight.path;
   static String pngBusinessBg = Assets.images.png.other.pngBusinessBg.path;
   static String pngComingSoon = Assets.images.png.other.pngComingSoon.path;
-  static String pngSplash = Assets.images.svg.splash.svgSplash.path;
+  static String pngSplash = Assets.images.png.other.pngSplash.path;
 
   // empty states vector SVGs
   static String emptyHome = 'assets/images/svg/empty_states/empty_data.svg';

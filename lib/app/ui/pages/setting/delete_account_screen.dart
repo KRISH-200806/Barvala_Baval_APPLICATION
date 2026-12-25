@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
 
 class DeleteAccountScreen extends GetItHook<SettingController> {
   DeleteAccountScreen({super.key});

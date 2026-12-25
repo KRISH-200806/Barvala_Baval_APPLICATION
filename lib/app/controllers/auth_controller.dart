@@ -1,27 +1,27 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/auth_repository.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/profile_repository.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/auth_model.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/delete_account_moel.dart';
-import 'package:sabhaya_parivar/app/data/models/authModel/reset_password_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/update_profile_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/user_profile_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/repository/auth_repository.dart';
+import 'package:baravala_baval/app/data/apis/repository/profile_repository.dart';
+import 'package:baravala_baval/app/data/models/authModel/auth_model.dart';
+import 'package:baravala_baval/app/data/models/authModel/delete_account_moel.dart';
+import 'package:baravala_baval/app/data/models/authModel/reset_password_model.dart';
+import 'package:baravala_baval/app/data/models/profile/update_profile_model.dart';
+import 'package:baravala_baval/app/data/models/profile/user_profile_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 import 'package:injectable/injectable.dart' as i;
-import 'package:sabhaya_parivar/app/data/models/villageData/district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/sub_district_list_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/village_list_model.dart';
-import 'package:sabhaya_parivar/app/data/services/authService/auth_service.dart';
+import 'package:baravala_baval/app/data/models/villageData/district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/sub_district_list_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/village_list_model.dart';
+import 'package:baravala_baval/app/data/services/authService/auth_service.dart';
 import 'package:translator/translator.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/storage/storage.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/onesignal_service.dart';
-import 'package:sabhaya_parivar/app/services/session_manager.dart';
+import 'package:baravala_baval/app/utils/helpers/storage/storage.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/onesignal_service.dart';
+import 'package:baravala_baval/app/services/session_manager.dart';
 
 import 'package:image_cropper/image_cropper.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/app_image_cropper.dart';
+import 'package:baravala_baval/app/utils/helpers/app_image_cropper.dart';
 
 @i.lazySingleton
 @i.injectable

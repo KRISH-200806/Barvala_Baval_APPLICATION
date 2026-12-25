@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:sabhaya_parivar/app/data/models/businessModel/all_business_get_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/member_details_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_model.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/block_user_dialog.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_business_card.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/models/businessModel/all_business_get_model.dart';
+import 'package:baravala_baval/app/data/models/profile/member_details_model.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_model.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/ui/widgets/block_user_dialog.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_business_card.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class MemberDetailsScreen extends GetItHook<HomeController> {
@@ -1222,7 +1222,7 @@ class MemberDetailsScreen extends GetItHook<HomeController> {
   }
 
   static const _contactChannel = MethodChannel(
-    'com.sabhayaparivar.app/contacts',
+    'com.baravalabaval.app/contacts',
   );
 
   void _saveContact({

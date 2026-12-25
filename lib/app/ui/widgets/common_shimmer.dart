@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:shimmer/shimmer.dart';
 
-/// Centralized, modular Shimmer Loading System for Sabhaya Application.
+/// Centralized, modular Shimmer Loading System for Baravala Baval Application.
 class CommonShimmer extends StatelessWidget {
   final Widget child;
 

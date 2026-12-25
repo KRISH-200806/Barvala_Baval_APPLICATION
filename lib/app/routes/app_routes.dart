@@ -11,7 +11,7 @@ class AppRoutes {
   static const String deleteAccountScreen = '/deleteAccountScreen';
   static const String pastEventsScreen = '/pastEventsScreen';
   static const String viewProfileScreen = '/viewProfileScreen';
-  static const String sabhayaParivarScreen = '/sabhayaParivarScreen';
+  static const String baravalaBavalScreen = '/baravalaBavalScreen';
   static const String addBusinessScreen = '/addBusinessScreen';
   static const String updateProfileScreen = '/updateProfileScreen';
   static const String pendingApprovalScreen = '/pendingApprovalScreen';

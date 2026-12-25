@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:get/get.dart';
 import 'package:image_cropper/image_cropper.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_dropdown.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/app_image_cropper.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_dropdown.dart';
+import 'package:baravala_baval/app/utils/helpers/app_image_cropper.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class UploadResultsScreen extends GetItHook<HomeController> {
   UploadResultsScreen({super.key});

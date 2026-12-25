@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/businessModel/all_business_get_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/generated/assets.gen.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/businessModel/all_business_get_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/generated/assets.gen.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class BusinessDetailsScreen extends GetItHook<HomeController> {
@@ -747,7 +747,7 @@ class BusinessDetailsScreen extends GetItHook<HomeController> {
                   Text(
                     business.village.isNotEmpty
                         ? business.village
-                        : 'Sabhaya Parivar',
+                        : 'Baravala Baval',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -772,7 +772,7 @@ class BusinessDetailsScreen extends GetItHook<HomeController> {
 
   String _getInitials(String name) {
     final cleanName = name.trim();
-    if (cleanName.isEmpty) return 'SP';
+    if (cleanName.isEmpty) return 'BB';
     final parts = cleanName.split(RegExp(r'\s+'));
     if (parts.length >= 2) {
       final first = parts[0].isNotEmpty ? parts[0][0] : '';
@@ -807,7 +807,7 @@ class BusinessDetailsScreen extends GetItHook<HomeController> {
   }
 
   static const _contactChannel = MethodChannel(
-    'com.sabhayaparivar.app/contacts',
+    'com.baravalabaval.app/contacts',
   );
 
   void _saveContact(Advertisement business) async {

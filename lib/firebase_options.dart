@@ -53,6 +53,6 @@ class DefaultFirebaseOptions {
     messagingSenderId: '82228159564',
     projectId: 'sabhaya-parivar-c7323',
     storageBucket: 'sabhaya-parivar-c7323.firebasestorage.app',
-    iosBundleId: 'com.sabhayaparivar.app',
+    iosBundleId: 'com.baravalabaval.app',
   );
 }

@@ -1,4 +1,4 @@
-package com.sabhayaparivar.app
+package com.baravalabaval.app
 
 import com.onesignal.notifications.INotificationReceivedEvent
 import com.onesignal.notifications.INotificationServiceExtension

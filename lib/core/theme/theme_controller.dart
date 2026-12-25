@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/extensions/extensions.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/injectable/injectable.dart';
-import 'package:sabhaya_parivar/core/theme/status_bar_style.dart';
+import 'package:baravala_baval/app/utils/helpers/extensions/extensions.dart';
+import 'package:baravala_baval/app/utils/helpers/injectable/injectable.dart';
+import 'package:baravala_baval/core/theme/status_bar_style.dart';
 
 /// Single source of truth controller for application theming.
 /// Complies with `.agents/rules/flutter-design-system-consistency.md`.

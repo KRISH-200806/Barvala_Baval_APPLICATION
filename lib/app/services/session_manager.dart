@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:sabhaya_parivar/app/controllers/business_controller.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/cache/cache_options.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/storage/storage.dart';
-import 'package:sabhaya_parivar/app/utils/service/notification_service/onesignal_service.dart';
+import 'package:baravala_baval/app/controllers/business_controller.dart';
+import 'package:baravala_baval/app/utils/helpers/cache/cache_options.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/storage/storage.dart';
+import 'package:baravala_baval/app/utils/service/notification_service/onesignal_service.dart';
 
 /// Owns the signed-in session state on the device.
 ///

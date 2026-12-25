@@ -127,8 +127,8 @@
 -dontwarn io.supabase.**
 
 # Keep model classes (adjust package name as needed)
--keep class com.sabhayaparivar.app.models.** { *; }
--keep class com.sabhayaparivar.app.data.** { *; }
+-keep class com.baravalabaval.app.models.** { *; }
+-keep class com.baravalabaval.app.data.** { *; }
 
 # Keep classes related to native library loading
 -keep class * extends android.app.Activity

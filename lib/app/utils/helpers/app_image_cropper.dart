@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_cropper/image_cropper.dart';
 
-/// Centralized Image Cropper Helper for Sabhaya Parivar Application.
+/// Centralized Image Cropper Helper for Baravala Baval Application.
 class AppImageCropper {
   /// Crop image with customizable cropStyle, aspectRatio, and theme-matched UI settings.
   static Future<CroppedFile?> cropImage({

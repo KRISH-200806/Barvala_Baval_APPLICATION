@@ -1,4 +1,4 @@
-name: sabhaya_parivar
+name: baravala_baval
 description: "A new Flutter project."
 publish_to: "none"
 version: 1.10.9+19
@@ -85,7 +85,6 @@ flutter:
   assets:
     - .env
     - assets/images/icon/
-    - assets/images/svg/splash/
     - assets/images/svg/home/
     - assets/images/svg/other/
     - assets/images/svg/empty_states/
@@ -116,7 +115,7 @@ flutter:
           weight: 900
 
 flutter_native_splash:
-  color: "#01070A"
+  color: "#FFFFFF"
   android_12: null
 
 flutter_intl:

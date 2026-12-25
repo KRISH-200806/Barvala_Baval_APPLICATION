@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform;
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/home_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/sabhaya_parivar_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/setting/setting_screen.dart';
-import 'package:sabhaya_parivar/app/ui/pages/home/business_screen.dart';
-// import 'package:sabhaya_parivar/app/ui/pages/welfare/welfare_screen.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/ui/pages/home/home_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/baravala_baval_screen.dart';
+import 'package:baravala_baval/app/ui/pages/setting/setting_screen.dart';
+import 'package:baravala_baval/app/ui/pages/home/business_screen.dart';
+// import 'package:baravala_baval/app/ui/pages/welfare/welfare_screen.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class NavigationMenu extends GetItHook<HomeController> {
   const NavigationMenu({super.key});
@@ -149,7 +149,7 @@ class NavigationMenu extends GetItHook<HomeController> {
       case 1:
         return KeyedSubtree(
           key: const ValueKey(1),
-          child: SabhayaParivarScreen(),
+          child: BaravalaBavalScreen(),
         );
       case 2:
         return KeyedSubtree(key: const ValueKey(2), child: BusinessScreen());
@@ -341,11 +341,11 @@ class NavigationMenu extends GetItHook<HomeController> {
   }
 }
 // import 'package:get/get.dart';
-// import 'package:sabhaya_parivar/app/ui/pages/home/home_screen.dart';
-// import 'package:sabhaya_parivar/app/ui/pages/setting/setting_screen.dart';
-// import 'package:sabhaya_parivar/app/ui/pages/my_business/my_business_screen.dart';
-// import 'package:sabhaya_parivar/app/ui/pages/welfare/welfare_screen.dart';
-// import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+// import 'package:baravala_baval/app/ui/pages/home/home_screen.dart';
+// import 'package:baravala_baval/app/ui/pages/setting/setting_screen.dart';
+// import 'package:baravala_baval/app/ui/pages/my_business/my_business_screen.dart';
+// import 'package:baravala_baval/app/ui/pages/welfare/welfare_screen.dart';
+// import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 // class NavigationMenu extends GetItHook<HomeController> {
 //   const NavigationMenu({super.key});

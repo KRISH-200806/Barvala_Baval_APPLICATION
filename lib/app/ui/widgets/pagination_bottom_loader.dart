@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/utils/themes/custom_color_extension.dart';
+import 'package:baravala_baval/app/utils/themes/custom_color_extension.dart';
 
 /// Reusable pagination bottom loading indicator.
 /// Displays a shimmer placeholder or smooth CupertinoActivityIndicator at the bottom of a paginated list

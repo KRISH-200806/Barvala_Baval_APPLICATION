@@ -6,8 +6,8 @@ import 'package:flutter/foundation.dart'
 import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sabhaya_parivar/app/data/apis/interceptors/language_interceptor.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/apis/interceptors/language_interceptor.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
 
 abstract class DefaultPath {
   Directory getTemporaryDirectory();

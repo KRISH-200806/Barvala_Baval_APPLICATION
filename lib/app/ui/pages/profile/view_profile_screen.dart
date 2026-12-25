@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/apis/api_endpoints/api_end_point.dart';
-import 'package:sabhaya_parivar/app/data/models/businessModel/all_business_get_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/user_profile_model.dart';
-import 'package:sabhaya_parivar/app/ui/widgets/custom_business_card.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_endpoints/api_end_point.dart';
+import 'package:baravala_baval/app/data/models/businessModel/all_business_get_model.dart';
+import 'package:baravala_baval/app/data/models/profile/user_profile_model.dart';
+import 'package:baravala_baval/app/ui/widgets/custom_business_card.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ViewProfileScreen extends GetItHook<HomeController> {

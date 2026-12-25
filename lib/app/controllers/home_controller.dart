@@ -1,23 +1,23 @@
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:injectable/injectable.dart' as i;
-import 'package:sabhaya_parivar/app/data/apis/api_client/api_client.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/auth_repository.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/business_repository.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/profile_repository.dart';
-import 'package:sabhaya_parivar/app/data/apis/repository/village_repository.dart';
-import 'package:sabhaya_parivar/app/data/models/businessModel/all_business_get_model.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/category_model.dart';
-import 'package:sabhaya_parivar/app/data/models/business_model/sub_catrgory_model.dart';
-import 'package:sabhaya_parivar/app/data/models/home/business_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_complete_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/profile_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/member_details_model.dart';
-import 'package:sabhaya_parivar/app/data/models/profile/user_profile_model.dart';
-import 'package:sabhaya_parivar/app/data/models/villageData/register_village_model.dart';
-import 'package:sabhaya_parivar/app/services/app_version_service.dart';
-import 'package:sabhaya_parivar/app/services/session_manager.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/apis/api_client/api_client.dart';
+import 'package:baravala_baval/app/data/apis/repository/auth_repository.dart';
+import 'package:baravala_baval/app/data/apis/repository/business_repository.dart';
+import 'package:baravala_baval/app/data/apis/repository/profile_repository.dart';
+import 'package:baravala_baval/app/data/apis/repository/village_repository.dart';
+import 'package:baravala_baval/app/data/models/businessModel/all_business_get_model.dart';
+import 'package:baravala_baval/app/data/models/business_model/category_model.dart';
+import 'package:baravala_baval/app/data/models/business_model/sub_catrgory_model.dart';
+import 'package:baravala_baval/app/data/models/home/business_model.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_complete_model.dart';
+import 'package:baravala_baval/app/data/models/profile/profile_model.dart';
+import 'package:baravala_baval/app/data/models/profile/member_details_model.dart';
+import 'package:baravala_baval/app/data/models/profile/user_profile_model.dart';
+import 'package:baravala_baval/app/data/models/villageData/register_village_model.dart';
+import 'package:baravala_baval/app/services/app_version_service.dart';
+import 'package:baravala_baval/app/services/session_manager.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 @i.lazySingleton
 @i.injectable
@@ -47,7 +47,7 @@ class HomeController extends GetxController {
   final RxList<dynamic> filteredMyBusinesses = <dynamic>[].obs;
   final RxList<dynamic> allMyBusinesses = <dynamic>[].obs;
 
-  // For Sabhaya Parivar screen member filtering
+  // For Baravala Baval screen member filtering
   final RxList<dynamic> filteredMembers = <dynamic>[].obs;
   final RxList<dynamic> allMembers = <dynamic>[].obs;
   final RxList<dynamic> masterMembers = <dynamic>[].obs;
@@ -58,6 +58,8 @@ class HomeController extends GetxController {
   final selectedMemberVillageFilter = Rxn<String>();
   final selectedMemberBloodGroupFilter = Rxn<String>();
   final selectedMemberSurnameFilter = Rxn<String>();
+  final selectedMemberBusinessCategoryFilter = Rxn<String>();
+  final selectedMemberBusinessSubCategoryFilter = Rxn<String>();
   final isSearchingMembers = false.obs;
   final isAscendingSort = true.obs;
 
@@ -540,7 +542,21 @@ class HomeController extends GetxController {
         selectedMemberSurnameFilter.value!.isNotEmpty) {
       count++;
     }
+    if (selectedMemberBusinessCategoryFilter.value != null &&
+        selectedMemberBusinessCategoryFilter.value!.isNotEmpty) {
+      count++;
+    }
+    if (selectedMemberBusinessSubCategoryFilter.value != null &&
+        selectedMemberBusinessSubCategoryFilter.value!.isNotEmpty) {
+      count++;
+    }
     return count;
+  }
+
+  String? get activeMemberBusinessFilterId {
+    final sub = _normalizeParam(selectedMemberBusinessSubCategoryFilter.value);
+    if (sub != null) return sub;
+    return _normalizeParam(selectedMemberBusinessCategoryFilter.value);
   }
 
   List<String> get availableBloodGroups => [
@@ -629,6 +645,8 @@ class HomeController extends GetxController {
     selectedMemberVillageFilter.value = null;
     selectedMemberBloodGroupFilter.value = null;
     selectedMemberSurnameFilter.value = null;
+    selectedMemberBusinessCategoryFilter.value = null;
+    selectedMemberBusinessSubCategoryFilter.value = null;
     if (searchController.text.isNotEmpty) {
       searchController.clear();
     }
@@ -696,11 +714,15 @@ class HomeController extends GetxController {
   }
 
   void filterMembersLocal([String? customQuery]) {
-    final List<dynamic> sourceList = masterMembers.isNotEmpty
-        ? masterMembers
-        : (allMembers.isNotEmpty
-              ? allMembers
-              : (memberdata.value.results?.usersData ?? []));
+    final bool hasServerScopedFilter =
+        activeMemberBusinessFilterId != null ||
+        (selectedMemberVillageFilter.value?.trim().isNotEmpty ?? false);
+    final List<dynamic> sourceList =
+        (!hasServerScopedFilter && masterMembers.isNotEmpty)
+            ? masterMembers
+            : (allMembers.isNotEmpty
+                  ? allMembers
+                  : (memberdata.value.results?.usersData ?? []));
 
     final query = (customQuery ?? searchController.text).trim().toLowerCase();
     final district = selectedMemberDistrictFilter.value?.trim().toLowerCase();
@@ -868,8 +890,42 @@ class HomeController extends GetxController {
     );
   }
 
+  void applyMemberBusinessFilter({
+    String? categoryId,
+    String? subCategoryId,
+  }) {
+    final normalizedCat = _normalizeParam(categoryId);
+    final normalizedSub = _normalizeParam(subCategoryId);
+    selectedMemberBusinessCategoryFilter.value = normalizedCat;
+    selectedMemberBusinessSubCategoryFilter.value = normalizedSub;
+
+    final businessId = normalizedSub ?? normalizedCat;
+    final query = _normalizeParam(searchController.text);
+
+    memberApi(
+      villageId: selectedMemberVillageFilter.value,
+      businessId: businessId,
+      categoryId: normalizedCat,
+      subCategoryId: normalizedSub,
+      searchQuery: query,
+      isRefresh: true,
+    );
+
+    Get.log(
+      "✅ Applied member business filter: Category=$normalizedCat, SubCategory=$normalizedSub",
+    );
+  }
+
   void resetMemberFilters() {
+    final bool hadServerBusinessFilter =
+        activeMemberBusinessFilterId != null || _activeMemberBusiness != null;
     resetAllMemberFilters();
+    if (hadServerBusinessFilter) {
+      memberApi(
+        villageId: selectedMemberVillageFilter.value,
+        isRefresh: true,
+      );
+    }
     Get.log("✅ Member filters reset, showing all members");
   }
 
@@ -1022,7 +1078,13 @@ class HomeController extends GetxController {
     // Create new timer - re-fetches if search cleared
     _memberSearchDebounce = Timer(const Duration(milliseconds: 250), () {
       if (searchQuery.isEmpty) {
-        memberApi(villageId: '', searchQuery: null);
+        memberApi(
+          villageId: selectedMemberVillageFilter.value,
+          businessId: activeMemberBusinessFilterId,
+          categoryId: selectedMemberBusinessCategoryFilter.value,
+          subCategoryId: selectedMemberBusinessSubCategoryFilter.value,
+          searchQuery: null,
+        );
       } else {
         filterMembersLocal(searchQuery);
       }
@@ -1337,6 +1399,9 @@ class HomeController extends GetxController {
   String? _memberInFlightKey;
   String? _activeMemberVillage;
   String? _activeMemberSearch;
+  String? _activeMemberBusiness;
+  String? _activeMemberCategory;
+  String? _activeMemberSubCategory;
   String? _membersFetchedKey;
   DateTime? _membersFetchedAt;
   bool _membersReconciled = false;
@@ -1348,6 +1413,9 @@ class HomeController extends GetxController {
   Future<void> memberApi({
     String? villageId,
     String? searchQuery,
+    String? businessId,
+    String? categoryId,
+    String? subCategoryId,
     int page = 1,
     bool loadMore = false,
     bool isRefresh = false,
@@ -1358,7 +1426,10 @@ class HomeController extends GetxController {
 
     final village = _normalizeParam(villageId);
     final search = _normalizeParam(searchQuery);
-    final key = _queryKey([village, search]);
+    final business = _normalizeParam(businessId);
+    final category = _normalizeParam(categoryId);
+    final subCategory = _normalizeParam(subCategoryId);
+    final key = _queryKey([village, search, business, category, subCategory]);
 
     // Same query already loading: share it instead of sending it twice.
     final inFlight = _memberInFlight;
@@ -1379,7 +1450,15 @@ class HomeController extends GetxController {
       return Future.value();
     }
 
-    final future = _fetchMembersFirstPage(village, search, key, isRefresh);
+    final future = _fetchMembersFirstPage(
+      village,
+      search,
+      business,
+      category,
+      subCategory,
+      key,
+      isRefresh,
+    );
     _memberInFlight = future;
     _memberInFlightKey = key;
     return future;
@@ -1388,6 +1467,9 @@ class HomeController extends GetxController {
   Future<void> _fetchMembersFirstPage(
     String? village,
     String? search,
+    String? business,
+    String? category,
+    String? subCategory,
     String key,
     bool isRefresh,
   ) async {
@@ -1397,6 +1479,9 @@ class HomeController extends GetxController {
 
     _activeMemberVillage = village;
     _activeMemberSearch = search;
+    _activeMemberBusiness = business;
+    _activeMemberCategory = category;
+    _activeMemberSubCategory = subCategory;
     _membersReconciled = false;
     _memberLoadMoreBlockedUntil = null;
 
@@ -1411,11 +1496,13 @@ class HomeController extends GetxController {
     hasMoreMembers.value = true;
 
     try {
-      final memberProfileModel = await ProfileRepository(
-        apiClient: ApiClient(),
-      ).profileApi(
+      final repository = ProfileRepository(apiClient: ApiClient());
+      final memberProfileModel = await repository.profileApi(
         village,
         name: search,
+        businessId: business,
+        categoryId: category,
+        subCategoryId: subCategory,
         page: 1,
         pageSize: _listPageSize,
         cancelToken: token,
@@ -1426,15 +1513,6 @@ class HomeController extends GetxController {
           memberProfileModel.results!.status == true) {
         final newUsers = _dedupeUsers(memberProfileModel.results!.usersData);
 
-        memberdata.value = memberProfileModel.copyWith(
-          results: memberProfileModel.results!.copyWith(usersData: newUsers),
-        );
-        allMembers.value = newUsers;
-        _allServerMembers.value = newUsers;
-        if (search == null) {
-          masterMembers.value = newUsers;
-        }
-
         if (newUsers.isEmpty) {
           hasMoreMembers.value = false;
         } else if (memberProfileModel.next != null &&
@@ -1444,6 +1522,15 @@ class HomeController extends GetxController {
           hasMoreMembers.value = newUsers.length < memberProfileModel.count;
         } else {
           hasMoreMembers.value = newUsers.length >= _listPageSize;
+        }
+
+        memberdata.value = memberProfileModel.copyWith(
+          results: memberProfileModel.results!.copyWith(usersData: newUsers),
+        );
+        allMembers.value = newUsers;
+        _allServerMembers.value = newUsers;
+        if (search == null && business == null && village == null) {
+          masterMembers.value = newUsers;
         }
 
         filterMembersLocal(); // Apply active filters and search
@@ -1493,6 +1580,9 @@ class HomeController extends GetxController {
     final token = _memberCancelToken ??= CancelToken();
     final village = _activeMemberVillage;
     final search = _activeMemberSearch;
+    final business = _activeMemberBusiness;
+    final category = _activeMemberCategory;
+    final subCategory = _activeMemberSubCategory;
     final nextPage = currentMemberPage.value + 1;
 
     isLoadingMoreMembers.value = true;
@@ -1501,6 +1591,9 @@ class HomeController extends GetxController {
       final memberProfileModel = await repository.profileApi(
         village,
         name: search,
+        businessId: business,
+        categoryId: category,
+        subCategoryId: subCategory,
         page: nextPage,
         pageSize: _listPageSize,
         cancelToken: token,
@@ -1543,6 +1636,9 @@ class HomeController extends GetxController {
           final recoveryResponse = await repository.profileApi(
             village,
             name: search,
+            businessId: business,
+            categoryId: category,
+            subCategoryId: subCategory,
             page: 1,
             pageSize: memberProfileModel.count,
             cancelToken: token,
@@ -1575,7 +1671,7 @@ class HomeController extends GetxController {
       );
       allMembers.value = updatedUsers;
       _allServerMembers.value = updatedUsers;
-      if (search == null) {
+      if (search == null && business == null && village == null) {
         masterMembers.value = updatedUsers;
       }
       currentMemberPage.value = nextPage;

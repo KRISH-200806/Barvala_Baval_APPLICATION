@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:sabhaya_parivar/app/data/models/admin_model/pending_user_list_model.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/data/models/admin_model/pending_user_list_model.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class PendingApprovalScreen extends GetItHook<SettingController> {
   const PendingApprovalScreen({super.key});

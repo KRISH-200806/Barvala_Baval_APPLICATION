@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:injectable/injectable.dart';
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 @lazySingleton
 class AppController extends GetxController {

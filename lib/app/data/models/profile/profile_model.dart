@@ -1,4 +1,4 @@
-import 'package:sabhaya_parivar/app/utils/helpers/exporter.dart';
+import 'package:baravala_baval/app/utils/helpers/exporter.dart';
 
 class UserListResponse {
   final int count;
@@ -163,7 +163,7 @@ class UserData {
 
   /// 2-letter initials for avatar badge (e.g. 'NS')
   String get initials {
-    if (name.trim().isEmpty) return 'SP';
+    if (name.trim().isEmpty) return 'BB';
     final words = RegExp(r'[a-zA-Z0-9\u0A80-\u0AFF]+')
         .allMatches(name)
         .map((m) => m.group(0)!)
@@ -181,7 +181,7 @@ class UserData {
       }
       return word.toUpperCase();
     }
-    return 'SP';
+    return 'BB';
   }
 
   UserData copyWith({
