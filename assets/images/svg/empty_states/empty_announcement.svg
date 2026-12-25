@@ -1,0 +1,20 @@
+<svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="90" r="75" fill="#EEF4F8"/>
+  <circle cx="110" cy="90" r="55" fill="#0F4A63" fill-opacity="0.06"/>
+  <!-- Broadcast Soundwaves / Sparkles -->
+  <path d="M152 65C158 72 158 88 152 95" stroke="#F6B73C" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M164 55C174 67 174 93 164 105" stroke="#4DA8DA" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="48" cy="50" r="5" fill="#4DA8DA" fill-opacity="0.4"/>
+  <circle cx="52" cy="132" r="6" fill="#F6B73C" fill-opacity="0.6"/>
+  <!-- Megaphone Icon -->
+  <g transform="translate(52, 42)">
+    <!-- Megaphone Cone -->
+    <path d="M42 32L82 14V66L42 48H22C18.6863 48 16 45.3137 16 42V38C16 34.6863 18.6863 32 22 32H42Z" fill="#0F4A63"/>
+    <!-- Handle -->
+    <path d="M30 48L36 74C37 77 40 78 43 77L48 75C51 74 52 71 51 68L46 48" fill="#0F4A63" fill-opacity="0.7"/>
+    <!-- Megaphone Opening Ring -->
+    <ellipse cx="82" cy="40" rx="5" ry="26" fill="#F6B73C"/>
+    <!-- Speaker Grille Button -->
+    <circle cx="20" cy="40" r="4" fill="#4DA8DA"/>
+  </g>
+</svg>

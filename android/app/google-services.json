@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "82228159564",
+    "project_id": "sabhaya-parivar-c7323",
+    "storage_bucket": "sabhaya-parivar-c7323.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82228159564:android:967f78a4dd23154a7ec0e9",
+        "android_client_info": {
+          "package_name": "com.sabhayaparivar.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLpzverWMJK-FebXVCcJgld9SFb_iHDGk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

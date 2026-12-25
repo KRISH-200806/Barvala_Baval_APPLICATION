@@ -1,0 +1,19 @@
+<svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="90" r="75" fill="#EEF4F8"/>
+  <circle cx="110" cy="90" r="55" fill="#0F4A63" fill-opacity="0.06"/>
+  <circle cx="172" cy="48" r="6" fill="#F6B73C"/>
+  <circle cx="48" cy="134" r="5" fill="#4DA8DA" fill-opacity="0.4"/>
+  <!-- Store + Checkmark Verification Badge -->
+  <g transform="translate(56, 38)">
+    <!-- Certificate / Document Base -->
+    <rect x="14" y="10" width="72" height="70" rx="8" fill="#0F4A63"/>
+    <!-- Document Lines -->
+    <rect x="26" y="24" width="48" height="6" rx="3" fill="#F6B73C"/>
+    <rect x="26" y="36" width="36" height="4" rx="2" fill="#FFFFFF" opacity="0.8"/>
+    <rect x="26" y="44" width="42" height="4" rx="2" fill="#FFFFFF" opacity="0.8"/>
+    <rect x="26" y="52" width="28" height="4" rx="2" fill="#FFFFFF" opacity="0.5"/>
+    <!-- Approved Ribbon / Stamp Badge -->
+    <circle cx="72" cy="66" r="16" fill="#2EAD6F"/>
+    <path d="M65 66L70 71L79 61" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

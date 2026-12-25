@@ -1,0 +1,18 @@
+<svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="90" r="75" fill="#EEF4F8"/>
+  <circle cx="110" cy="90" r="55" fill="#0F4A63" fill-opacity="0.06"/>
+  <circle cx="48" cy="48" r="5" fill="#F6B73C"/>
+  <circle cx="174" cy="136" r="6" fill="#4DA8DA" fill-opacity="0.4"/>
+  <!-- Bell / Notification Icon -->
+  <g transform="translate(60, 36)">
+    <!-- Bell Body -->
+    <path d="M50 14C33.4315 14 20 27.4315 20 44V56L14 66H86L80 56V44C80 27.4315 66.5685 14 50 14Z" fill="#0F4A63"/>
+    <!-- Bell Top Ring -->
+    <path d="M50 8C46.6863 8 44 10.6863 44 14H56C56 10.6863 53.3137 8 50 8Z" fill="#4DA8DA"/>
+    <!-- Bell Clapper / Bottom Ball -->
+    <path d="M40 66C40 71.5228 44.4772 76 50 76C55.5228 76 60 71.5228 60 66H40Z" fill="#F6B73C"/>
+    <!-- Zzz / Quiet soundwave rays -->
+    <circle cx="82" cy="24" r="4" fill="#4DA8DA" opacity="0.6"/>
+    <circle cx="90" cy="36" r="3" fill="#4DA8DA" opacity="0.4"/>
+  </g>
+</svg>

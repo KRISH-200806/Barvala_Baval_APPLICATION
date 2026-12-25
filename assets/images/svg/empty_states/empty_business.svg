@@ -1,0 +1,26 @@
+<svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="90" r="75" fill="#EEF4F8"/>
+  <circle cx="110" cy="90" r="55" fill="#0F4A63" fill-opacity="0.06"/>
+  <!-- Decorative floating icons/shapes -->
+  <rect x="42" y="42" width="10" height="10" rx="3" fill="#4DA8DA" fill-opacity="0.4" transform="rotate(15 42 42)"/>
+  <circle cx="172" cy="48" r="5" fill="#F6B73C"/>
+  <circle cx="168" cy="138" r="7" fill="#0F4A63" fill-opacity="0.15"/>
+  <rect x="48" y="132" width="8" height="8" rx="2" fill="#4DA8DA" fill-opacity="0.3" transform="rotate(-20 48 132)"/>
+  <!-- Center Main Icon (Storefront / Business Building) -->
+  <g transform="translate(55, 35)">
+    <!-- Roof Awning -->
+    <path d="M12 42L20 22H90L98 42H12Z" fill="#0F4A63"/>
+    <path d="M12 42C12 45.3137 14.6863 48 18 48C21.3137 48 24 45.3137 24 42C24 45.3137 26.6863 48 30 48C33.3137 48 36 45.3137 36 42C36 45.3137 38.6863 48 42 48C45.3137 48 48 45.3137 48 42C48 45.3137 50.6863 48 54 48C57.3137 48 60 45.3137 60 42C60 45.3137 62.6863 48 66 48C69.3137 48 72 45.3137 72 42C72 45.3137 74.6863 48 78 48C81.3137 48 84 45.3137 84 42C84 45.3137 86.6863 48 90 48C93.3137 48 96 45.3137 96 42H12Z" fill="#4DA8DA"/>
+    <!-- Store Base Structure -->
+    <rect x="18" y="48" width="74" height="46" rx="4" fill="#0F4A63" fill-opacity="0.9"/>
+    <!-- Door -->
+    <rect x="45" y="66" width="20" height="28" rx="2" fill="#EEF4F8"/>
+    <circle cx="61" cy="80" r="1.5" fill="#0F4A63"/>
+    <!-- Windows -->
+    <rect x="25" y="56" width="15" height="16" rx="2" fill="#FFFFFF"/>
+    <rect x="70" y="56" width="15" height="16" rx="2" fill="#FFFFFF"/>
+    <!-- Sign Board -->
+    <rect x="35" y="14" width="40" height="12" rx="3" fill="#F6B73C"/>
+    <rect x="42" y="18" width="26" height="4" rx="2" fill="#0F4A63"/>
+  </g>
+</svg>

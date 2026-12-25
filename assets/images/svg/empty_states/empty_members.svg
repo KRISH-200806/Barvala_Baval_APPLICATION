@@ -1,0 +1,22 @@
+<svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="90" r="75" fill="#EEF4F8"/>
+  <circle cx="110" cy="90" r="55" fill="#0F4A63" fill-opacity="0.06"/>
+  <!-- Decorative background elements -->
+  <circle cx="45" cy="45" r="6" fill="#4DA8DA" fill-opacity="0.3"/>
+  <circle cx="175" cy="50" r="4" fill="#F6B73C" fill-opacity="0.5"/>
+  <circle cx="170" cy="140" r="7" fill="#4DA8DA" fill-opacity="0.2"/>
+  <circle cx="50" cy="135" r="5" fill="#0F4A63" fill-opacity="0.15"/>
+  <!-- Center Main Icon (Members / People Group) -->
+  <g transform="translate(60, 40)">
+    <!-- Back Left Person -->
+    <circle cx="30" cy="38" r="14" fill="#4DA8DA"/>
+    <path d="M12 76C12 62.7452 22.7452 52 36 52H24C17.3726 52 12 57.3726 12 64V76H30Z" fill="#4DA8DA" fill-opacity="0.7"/>
+    <!-- Back Right Person -->
+    <circle cx="70" cy="38" r="14" fill="#4DA8DA"/>
+    <path d="M70 76H88V64C88 57.3726 82.6274 52 76 52H64C77.2548 52 88 62.7452 88 76Z" fill="#4DA8DA" fill-opacity="0.7"/>
+    <!-- Front Center Main Person -->
+    <circle cx="50" cy="32" r="18" fill="#0F4A63"/>
+    <path d="M22 84C22 68.536 34.536 56 50 56C65.464 56 78 68.536 78 84V86H22V84Z" fill="#0F4A63"/>
+    <path d="M42 32C42 27.5817 45.5817 24 50 24C54.4183 24 58 27.5817 58 32" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

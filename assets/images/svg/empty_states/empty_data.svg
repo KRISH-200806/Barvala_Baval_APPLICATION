@@ -1,0 +1,13 @@
+<svg width="220" height="180" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="90" r="75" fill="#EEF4F8"/>
+  <circle cx="110" cy="90" r="55" fill="#0F4A63" fill-opacity="0.06"/>
+  <circle cx="45" cy="45" r="5" fill="#4DA8DA" fill-opacity="0.4"/>
+  <circle cx="172" cy="135" r="6" fill="#F6B73C" fill-opacity="0.6"/>
+  <!-- Empty Box / Folder Icon -->
+  <g transform="translate(56, 38)">
+    <path d="M12 28L54 14L96 28V70L54 84L12 70V28Z" fill="#0F4A63"/>
+    <path d="M12 28L54 42L96 28" stroke="#4DA8DA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M54 42V84" stroke="#4DA8DA" stroke-width="3" stroke-linecap="round"/>
+    <path d="M34 21L76 35" stroke="#F6B73C" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
